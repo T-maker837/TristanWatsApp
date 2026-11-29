@@ -274,8 +274,8 @@ header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px
 .poll .pq{font-weight:600}
 .popt{position:relative;border-radius:10px;overflow:hidden;background:var(--bar);padding:7px 10px;cursor:pointer;border:1px solid var(--line)}
 .popt.mine{border-color:var(--p)}
-.popt .bar{position:absolute;inset:0;background:color-mix(in srgb,var(--p) 22%,transparent);z-index:0;transition:width .3s}
-.popt .row{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.popt .bar{position:absolute;top:0;left:0;bottom:0;right:auto;padding:0;gap:0;display:block;background:color-mix(in srgb,var(--p) 22%,transparent);z-index:0;transition:width .3s}
+.popt .row{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:0;gap:8px;font-size:13.5px}
 .poll small{color:var(--sub)}
 .poll .pf{display:flex;gap:8px;align-items:center}
 .poll .pf button{width:auto;height:auto;border-radius:12px;padding:4px 10px;font-size:12px;background:var(--bar);color:var(--text)}
@@ -458,6 +458,20 @@ function goOnline(){
       .subscribe(s=>{if(s==='SUBSCRIBED')onCh.track({name:myName})});
 }
 
+/* ---------- Fonds de discussion communautaires ---------- */
+let wallpaperList=[],wallpaperUrl={};
+const wpUrl=path=>{try{return sb.storage.from('wallpapers').getPublicUrl(path).data.publicUrl}catch(_){return''}};
+async function loadWallpapers(){
+  try{
+    let r=await sb.rpc('list_wallpapers');
+    if(r.error)r=await sb.from('wallpapers').select('id,name,path').eq('status','approved');
+    if(!r.error&&Array.isArray(r.data)){
+      wallpaperList=r.data;wallpaperUrl={};
+      r.data.forEach(x=>{wallpaperUrl[x.id]=wpUrl(x.path)});
+    }
+  }catch(_){}
+}
+
 /* ---------- Préférences d'apparence ---------- */
 const DEF={theme:'auto',accent:'#00a884',mine:'auto',bubble:'round',fs:'m',wp:'dots',ai:false,tone:'natural',deco:true,sound:true};
 let prefs={...DEF};try{prefs={...DEF,...JSON.parse(localStorage.getItem('prefs')||'{}')}}catch(_){}
@@ -469,7 +483,10 @@ function applyPrefs(){
   s.setProperty('--p',HEX.test(prefs.accent)?prefs.accent:DEF.accent);
   if(HEX.test(prefs.mine)){s.setProperty('--mine',prefs.mine);s.setProperty('--minet',lum(prefs.mine)>.5?'#111b21':'#fff')}
   else{s.removeProperty('--mine');s.removeProperty('--minet')}
-  h.dataset.bubble=prefs.bubble;h.dataset.fs=prefs.fs;h.dataset.wp=prefs.wp;
+  let wp=prefs.wp,cu=null;
+  if(typeof wp==='string'&&wp.startsWith('custom:')){cu=wallpaperUrl[wp.slice(7)]||null;wp=cu?'custom':'dots'}
+  if(cu)s.setProperty('--wp-url',"url('"+cu+"')");else s.removeProperty('--wp-url');
+  h.dataset.bubble=prefs.bubble;h.dataset.fs=prefs.fs;h.dataset.wp=wp;
   const ab=$('ai');if(ab)ab.classList.toggle('hide',!prefs.ai);
 }
 applyPrefs();
