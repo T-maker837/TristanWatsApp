@@ -286,6 +286,21 @@ header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px
 #ablogo{margin:0 auto 4px}
 #about .card{text-align:center;align-items:center}
 #about small{color:var(--sub);line-height:1.5}
+html[data-wp=custom] #list,html[data-wp=custom] #prev{background-image:var(--wp-url,none);background-size:cover;background-position:center}
+.wpgal{display:flex;gap:8px;flex-wrap:wrap}
+.wpcard{width:64px;height:64px;border-radius:10px;background-size:cover;background-position:center;background-color:var(--bar);cursor:pointer;border:3px solid transparent;position:relative;flex:none}
+.wpcard.on{border-color:var(--p)}
+.wpcard .none{display:flex;align-items:center;justify-content:center;height:100%;font-size:11px;color:var(--sub);text-align:center;padding:2px}
+.wpmine{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.wprow{display:flex;align-items:center;gap:10px;background:var(--bar);border-radius:10px;padding:6px 10px}
+.wprow .th{width:36px;height:36px;border-radius:8px;background-size:cover;background-position:center;flex:none;background-color:var(--surface)}
+.wprow .i{flex:1;min-width:0;font-size:13px}
+.wprow small{display:block;color:var(--sub)}
+.badge{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--chip);color:var(--sub)}
+.badge.pend{background:#f5a62333;color:#9a6a10}
+.badge.appr{background:#25d36633;color:#1a8a4a}
+.badge.rej{background:#d3333322;color:#b33}
+#wp .prevbig{width:100%;height:140px;border-radius:12px;background-size:cover;background-position:center;background-color:var(--bar)}
 </style></head><body>
 <canvas id="deco" class="hide" aria-hidden="true"></canvas><div id="gar" class="hide" aria-hidden="true"></div>
 <div id="annbar" class="hide"><span id="abt"></span><button class="ibtn" id="abx" aria-label="Masquer l’annonce">×</button></div>
@@ -344,6 +359,19 @@ header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px
 <input id="rpa" maxlength="48" placeholder="Pseudo concerné (facultatif)">
 <textarea id="rpt" rows="4" maxlength="2000" placeholder="Décrivez le problème"></textarea>
 <small id="rps"></small><div class="row"><button id="rpc" style="background:#667781">Annuler</button><button id="rpsend">Envoyer</button></div></div></div>
+<div id="wp" class="hide modal"><div class="card" style="max-height:88vh;overflow:auto">
+<b>Créer un fond de discussion</b>
+<input id="wpfile" type="file" accept="image/png,image/jpeg,image/webp" class="hide">
+<div class="prevbig" id="wppv"></div>
+<button class="pill ghost" id="wppick" style="margin-top:8px">Choisir une image</button>
+<input id="wpname" type="text" maxlength="60" placeholder="Nom (facultatif)" style="margin-top:8px">
+<small id="wpmsg"></small>
+<small>Votre fond sera visible par vous dès maintenant. Pour qu'il soit proposé à tout le monde, envoyez-le aux administrateurs :
+ils doivent l'approuver avant qu'il n'apparaisse dans la galerie commune.</small>
+<div class="row"><button id="wpclose" style="background:#667781">Fermer</button><button id="wpsend">Envoyer aux administrateurs</button></div>
+<h3 style="margin-top:4px">Mes fonds envoyés</h3>
+<div id="wpmine" class="wpmine"></div>
+</div></div>
 <div id="about" class="hide modal"><div class="card">
 <div class="logo" id="ablogo"></div><b style="font-size:18px">TristanWhatsApp</b>
 <small>Une messagerie simple, personnalisable et un brin festive.</small>
@@ -383,7 +411,7 @@ optionnel, décorations de saison — et quelques surprises cachées dans la zon
 <div class="bar hide" id="bar"><input type="file" id="file" class="hide"><div class="comp"><button class="ibtn" id="clip" aria-label="Joindre un fichier"></button><button class="ibtn" id="pollbtn" aria-label="Créer un sondage"></button><textarea id="in" rows="1" placeholder="Écrire un message"></textarea><button class="ibtn hide" id="ai" aria-label="Suggérer une réponse avec l’IA" title="Suggérer une réponse avec l’IA"></button></div><button class="send" id="go" aria-label="Envoyer"></button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL='https://qnvcwkhooozsebrwzclj.supabase.co';
+const SUPABASE_URL='https://qnvcwkhooozsebrwzclj.supabase.co/rest/v1/';
 const SUPABASE_KEY='sb_publishable_rTLFlgvuCXetFJ0rmR9nUA_vGrlU7ZB';
 
 const $=i=>document.getElementById(i);
@@ -407,7 +435,7 @@ const dayLabel=t=>{const d=new Date(t),n=new Date(),k=x=>x.toDateString();if(k(d
 const slug=v=>(v.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'-').slice(0,48)||'general');
 
 /* ---------- Icônes, avatars ---------- */
-const P={chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',video:'<rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10 6-3v10l-6-3z"/>',flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',clip:'<path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17a2 2 0 0 1-3-3l7-7"/>',send:'<path d="M3 11.5 21 3l-8.5 18-2-7.5z"/>',logout:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',hang:'<path d="M3 15c5-5 13-5 18 0l-2 3-3.5-1.5v-2.5c-2-.7-5-.7-7 0v2.5L5 18z"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',target:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',cursor:'<path d="M5 3l14 7-6 2-2 6z"/>',rec:'<circle cx="12" cy="12" r="7"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 13.5c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 9h18M12 9v12M12 9C9 3 5 4 5 7s3 2 7 2zm0 0c3-6 7-5 7-2s-3 2-7 2z"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',poll:'<path d="M5 20V10M12 20V4M19 20v-7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1.3v5H11"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>'};
+const P={chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',video:'<rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10 6-3v10l-6-3z"/>',flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',clip:'<path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17a2 2 0 0 1-3-3l7-7"/>',send:'<path d="M3 11.5 21 3l-8.5 18-2-7.5z"/>',logout:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',hang:'<path d="M3 15c5-5 13-5 18 0l-2 3-3.5-1.5v-2.5c-2-.7-5-.7-7 0v2.5L5 18z"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',target:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',cursor:'<path d="M5 3l14 7-6 2-2 6z"/>',rec:'<circle cx="12" cy="12" r="7"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 13.5c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 9h18M12 9v12M12 9C9 3 5 4 5 7s3 2 7 2zm0 0c3-6 7-5 7-2s-3 2-7 2z"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',poll:'<path d="M5 20V10M12 20V4M19 20v-7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1.3v5H11"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-5 4 4 3-3 4 4"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/>'};
 const ico=(n,f,s)=>'<svg viewBox="0 0 24 24" width="'+(s||22)+'" height="'+(s||22)+'" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';
 [['rb','chat'],['vc','video'],['ac','user'],['ai','spark'],['acavedit','pen',1,12],['scr','screen'],['ptr','target'],['rc','cursor'],['rec','rec',1],['ad','shield'],['acx','close'],['acterms','doc'],['advx','close'],['pollbtn','poll'],['acabout','info'],['clip','clip'],['go','send',1],['hx','close'],['ax','close'],['mic','mic'],['cam','video'],['hang','hang'],['logo','chat',1,34]].forEach(([i,n,f,s])=>{const e=$(i);if(e)e.innerHTML=ico(n,f,s)});
 $('rp').innerHTML=ico('flag')+'<span>Signaler un problème</span>';$('out').innerHTML=ico('logout')+'<span>Se déconnecter</span>';
@@ -461,7 +489,18 @@ function buildAppearance(){
   const sec=(t,n)=>box.append(mk('label','',t),n);
   const seg=(k)=>{const g=mk('div','seg');OPT[k].forEach(([v,t])=>{const b=mk('button',prefs[k]===v?'on':'',t);b.onclick=()=>setPref(k,v);g.append(b)});return g};
   sec('Thème',seg('theme'));sec('Couleur principale',swatches('accent',ACC));sec('Couleur de mes bulles',swatches('mine',MINE));
-  sec('Style des bulles',seg('bubble'));sec('Taille du texte',seg('fs'));sec('Fond de la discussion',seg('wp'));sec('Décorations de saison et de fêtes',seg('deco'));sec('Son des nouveaux messages',(()=>{const g=mk('div','seg');[[true,'Activé'],[false,'Désactivé']].forEach(([v,t])=>{const b=mk('button',prefs.sound===v?'on':'',t);b.onclick=()=>setPref('sound',v);g.append(b)});return g})());
+  sec('Style des bulles',seg('bubble'));sec('Taille du texte',seg('fs'));sec('Fond de la discussion',(()=>{
+    const box=mk('div');const g=mk('div','seg');
+    OPT.wp.forEach(([v,t])=>{const b=mk('button',prefs.wp===v?'on':'',t);b.onclick=()=>setPref('wp',v);g.append(b)});
+    box.append(g);
+    if(wallpaperList.length){
+      const gal=mk('div','wpgal');gal.style.marginTop='8px';
+      wallpaperList.forEach(x=>{const c=mk('div','wpcard'+(prefs.wp==='custom:'+x.id?' on':''));c.style.backgroundImage="url('"+(wallpaperUrl[x.id]||'')+"')";c.title=x.name||'Fond communautaire';c.onclick=()=>setPref('wp','custom:'+x.id);gal.append(c)});
+      box.append(gal);
+    }
+    const cb=mk('button','pill ghost','🖼 Créer un fond');cb.style.marginTop='8px';cb.onclick=openWp;box.append(cb);
+    return box;
+  })());sec('Décorations de saison et de fêtes',seg('deco'));sec('Son des nouveaux messages',(()=>{const g=mk('div','seg');[[true,'Activé'],[false,'Désactivé']].forEach(([v,t])=>{const b=mk('button',prefs.sound===v?'on':'',t);b.onclick=()=>setPref('sound',v);g.append(b)});return g})());
 }
 const accMsg=t=>{$('acmsg').textContent=t};
 function openAcc(){
@@ -820,7 +859,7 @@ async function doStart(session){
   if(aiCfg.uid&&aiCfg.uid!==me)aiCfg={p:'pollinations',u:AIP.pollinations.u,m:AIP.pollinations.m,key:'',keep:true,sync:false};
   aiCfg.uid=me;saveAi(true);
   sb.rpc('my_ai_cfg').then(({data})=>{if(data&&/^https:\/\//.test(data.u||'')){aiCfg={...aiCfg,p:AIP[data.p]?data.p:'custom',u:data.u,m:data.m||'',key:data.key||'',sync:true};saveAi(true);if(!$('acc').classList.contains('hide'))buildAI()}});
-  fetchDeco();watchGlobal();loadAvatarCache();
+  fetchDeco();watchGlobal();loadAvatarCache();loadWallpapers().then(applyPrefs);
   sb.rpc('my_profile').then(({data})=>{if(data&&data.avatar){myAvatarPath=data.avatar;avatarUrl[me]=pubUrl(data.avatar);if(!$('acc').classList.contains('hide'))openAcc();render()}});
   if(!(await loadStatus()))return;
   showChat(true);goOnline();const sr=localStorage.getItem('rm')||'general';openRoom(sr,localStorage.getItem('rml')||sr,localStorage.getItem('rmp')||null);
@@ -1136,6 +1175,56 @@ async function sendFile(f,cap,clearInput){
 }
 $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)sendFile(f,$('in').value.trim(),true)};
 
+/* ---------- Création et envoi d'un fond de discussion ---------- */
+let wpBlob=null,wpUrlPreview=null;
+async function renderMyWallpapers(){
+  const box=$('wpmine');box.textContent='Chargement…';
+  const {data,error}=await sb.rpc('my_wallpapers');
+  if(error){box.textContent='';return}
+  box.textContent='';
+  if(!data.length){box.append(mk('small','','Vous n’avez encore envoyé aucun fond.'));return}
+  const BL={pending:['badge pend','En attente'],approved:['badge appr','Approuvé'],rejected:['badge rej','Refusé']};
+  for(const w of data){
+    const r=mk('div','wprow'),th=mk('div','th');th.style.backgroundImage="url('"+wpUrl(w.path)+"')";
+    const i=mk('div','i'),bl=BL[w.status]||['badge',''];
+    i.append(mk('b','',w.name||'Sans nom'),mk('span','ml',' '),mk('span',bl[0],bl[1]),mk('small','',new Date(w.created_at).toLocaleDateString('fr-FR')));
+    const del=mk('button','pill ghost','Retirer');del.style.cssText='padding:5px 10px;font-size:12px';
+    del.onclick=async()=>{
+      if(!confirm('Retirer ce fond ?'))return;
+      const rr=await sb.rpc('delete_my_wallpaper',{p_id:w.id});if(rr.error){alert(rr.error.message);return}
+      sb.storage.from('wallpapers').remove([rr.data]);
+      if(prefs.wp==='custom:'+w.id)setPref('wp','dots');
+      await loadWallpapers();renderMyWallpapers();
+    };
+    r.append(th,i,del);box.append(r);
+  }
+}
+function openWp(){
+  $('wpname').value='';$('wpmsg').textContent='';$('wppv').style.backgroundImage='';wpBlob=null;
+  if(wpUrlPreview){URL.revokeObjectURL(wpUrlPreview);wpUrlPreview=null}
+  $('wp').classList.remove('hide');renderMyWallpapers();
+}
+$('wpclose').onclick=()=>$('wp').classList.add('hide');
+$('wppick').onclick=()=>$('wpfile').click();
+$('wpfile').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){$('wpmsg').textContent='Formats acceptés : PNG, JPEG ou WebP.';return}
+  if(f.size>5*1024*1024){$('wpmsg').textContent='Image trop volumineuse (5 Mo maximum).';return}
+  wpBlob=f;if(wpUrlPreview)URL.revokeObjectURL(wpUrlPreview);wpUrlPreview=URL.createObjectURL(f);
+  $('wppv').style.backgroundImage="url('"+wpUrlPreview+"')";$('wpmsg').textContent='';
+};
+$('wpsend').onclick=async()=>{
+  if(!wpBlob){$('wpmsg').textContent='Choisissez une image.';return}
+  $('wpmsg').textContent='Envoi…';
+  try{
+    const ext=(wpBlob.type.split('/')[1]||'jpg').replace('jpeg','jpg'),path=me+'/wp-'+Date.now()+'.'+ext;
+    const up=await sb.storage.from('wallpapers').upload(path,wpBlob,{contentType:wpBlob.type});if(up.error)throw up.error;
+    const r=await sb.rpc('submit_wallpaper',{p_path:path,p_name:$('wpname').value.trim()});if(r.error)throw r.error;
+    $('wpmsg').textContent='Envoyé aux administrateurs. Vous le verrez apparaître dans la galerie commune une fois approuvé.';
+    wpBlob=null;renderMyWallpapers();
+  }catch(err){$('wpmsg').textContent='Échec : '+(err.message||'envoi impossible')}
+};
+
 /* ---------- Liens cliquables ---------- */
 const URLRE=/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi;
 function linkify(el,text){
@@ -1296,8 +1385,8 @@ $('rpsend').onclick=async()=>{
 };
 
 /* ---------- Administration ---------- */
-const ATABS=[['dash','Tableau de bord'],['users','Utilisateurs'],['rooms','Salons'],['msgs','Messages'],['reports','Signalements'],['ann','Annonce'],['deco','Décorations'],['log','Journal'],['terms','Conditions']];
-let admTab='dash',admUsers=[],admReports=[],admRooms=[],admMsgs=[],admLog=[],admStats=null,admUF='all',admRF='open',admRoomQ='',admMF={q:'',room:'',uid:'',uname:''};
+const ATABS=[['dash','Tableau de bord'],['users','Utilisateurs'],['rooms','Salons'],['msgs','Messages'],['reports','Signalements'],['ann','Annonce'],['deco','Décorations'],['log','Journal'],['terms','Conditions'],['wall','Fonds d’écran']];
+let admTab='dash',admUsers=[],admReports=[],admRooms=[],admMsgs=[],admLog=[],admStats=null,admUF='all',admRF='open',admRoomQ='',admMF={q:'',room:'',uid:'',uname:''},admWalls=[],admWF='pending';
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function btn(label,fn,danger){const b=mk('button',danger?'danger':'',label);b.onclick=fn;return b}
 const fmtN=n=>new Intl.NumberFormat('fr-FR').format(n||0);
@@ -1315,6 +1404,7 @@ async function admLoad(tab){
   tab=tab||admTab;const al=$('al');al.textContent='Chargement…';al.style.padding='16px';
   try{
     if(tab==='terms')await loadTermsText();
+    if(tab==='wall'){const r=await sb.rpc('admin_list_wallpapers',{p_status:null});chk(r);admWalls=r.data}
     if(tab==='dash'){const r=await sb.rpc('admin_stats');chk(r);admStats=r.data}
     else if(tab==='users'){const r=await sb.rpc('admin_list_users');chk(r);admUsers=r.data}
     else if(tab==='rooms'){const r=await sb.rpc('admin_list_rooms');chk(r);admRooms=r.data}
@@ -1328,7 +1418,7 @@ function admRender(){
   const al=$('al');al.textContent='';al.style.padding='0';
   ATABS.forEach(([k])=>$('tab-'+k).classList.toggle('on',admTab===k));
   $('asw').classList.toggle('hide',admTab!=='users');
-  ({dash:admDash,users:admUsersView,rooms:admRoomsView,msgs:admMsgsView,reports:admReportsView,ann:admAnn,deco:decoAdmin,log:admLogView,terms:admTermsView})[admTab](al);
+  ({dash:admDash,users:admUsersView,rooms:admRoomsView,msgs:admMsgsView,reports:admReportsView,ann:admAnn,deco:decoAdmin,log:admLogView,terms:admTermsView,wall:admWallView})[admTab](al);
 }
 function admDash(al){
   const s=admStats;if(!s){al.append(mk('div','empty','Aucune donnée'));return}
@@ -1474,6 +1564,27 @@ function admTermsView(al){
     const r=await sb.rpc('admin_set_terms',{p_text:t});if(r.error){alert(r.error.message);return}
     termsText=t;termsVersion++;alert('Nouvelle version publiée.');admRender();
   });row.append(save);box.append(row);al.append(box);
+}
+function admWallView(al){
+  al.append(chips([['pending','En attente'],['approved','Approuvés'],['rejected','Refusés'],[null,'Tous']],admWF,v=>{admWF=v;admRender()}));
+  const rows=admWalls.filter(x=>admWF===null||x.status===admWF);
+  if(!rows.length)al.append(mk('div','empty','Aucun fond dans cette catégorie'));
+  const BL={pending:['badge pend','En attente'],approved:['badge appr','Approuvé'],rejected:['badge rej','Refusé']};
+  for(const w of rows){
+    const d=mk('div','ar'),th=mk('div','th');th.style.cssText='width:56px;height:56px;border-radius:10px;background-size:cover;background-position:center;background-color:var(--surface);float:left;margin-right:10px';
+    th.style.backgroundImage="url('"+wpUrl(w.path)+"')";
+    const bl=BL[w.status]||['badge',''];
+    const head=mk('b','',w.name||'Sans nom');head.append(mk('span',bl[0],' '+bl[1]));
+    d.append(th,head,mk('small','','par '+w.author+' · '+new Date(w.created_at).toLocaleDateString('fr-FR')));
+    const b=mk('div','b');b.style.clear='both';
+    if(w.status!=='approved')b.append(btn('Approuver',async()=>{const r=await sb.rpc('admin_review_wallpaper',{p_id:w.id,p_approve:true});if(r.error){alert(r.error.message);return}admLoad('wall')}));
+    if(w.status!=='rejected')b.append(btn('Refuser',async()=>{const r=await sb.rpc('admin_review_wallpaper',{p_id:w.id,p_approve:false});if(r.error){alert(r.error.message);return}admLoad('wall')}));
+    b.append(btn('Supprimer',async()=>{
+      if(!confirm('Supprimer définitivement ce fond ?'))return;
+      const r=await sb.rpc('admin_delete_wallpaper',{p_id:w.id});if(r.error){alert(r.error.message);return}
+      sb.storage.from('wallpapers').remove([r.data]);admLoad('wall')},true));
+    d.append(b);al.append(d);
+  }
 }
 function admLogView(al){
   const f=mk('div','af');const rf=btn('Actualiser',()=>admLoad('log'));rf.className='pill';f.append(rf);al.append(f);
