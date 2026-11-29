@@ -411,7 +411,7 @@ optionnel, décorations de saison — et quelques surprises cachées dans la zon
 <div class="bar hide" id="bar"><input type="file" id="file" class="hide"><div class="comp"><button class="ibtn" id="clip" aria-label="Joindre un fichier"></button><button class="ibtn" id="pollbtn" aria-label="Créer un sondage"></button><textarea id="in" rows="1" placeholder="Écrire un message"></textarea><button class="ibtn hide" id="ai" aria-label="Suggérer une réponse avec l’IA" title="Suggérer une réponse avec l’IA"></button></div><button class="send" id="go" aria-label="Envoyer"></button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL='https://qnvcwkhooozsebrwzclj.supabase.co';
+const SUPABASE_URL='https://qnvcwkhooozsebrwzclj.supabase.co/rest/v1/';
 const SUPABASE_KEY='sb_publishable_rTLFlgvuCXetFJ0rmR9nUA_vGrlU7ZB';
 
 const $=i=>document.getElementById(i);
@@ -462,14 +462,14 @@ function goOnline(){
 let wallpaperList=[],wallpaperUrl={};
 const wpUrl=path=>{try{return sb.storage.from('wallpapers').getPublicUrl(path).data.publicUrl}catch(_){return''}};
 async function loadWallpapers(){
-  try{
-    let r=await sb.rpc('list_wallpapers');
-    if(r.error)r=await sb.from('wallpapers').select('id,name,path').eq('status','approved');
-    if(!r.error&&Array.isArray(r.data)){
-      wallpaperList=r.data;wallpaperUrl={};
-      r.data.forEach(x=>{wallpaperUrl[x.id]=wpUrl(x.path)});
-    }
-  }catch(_){}
+  const all=new Map();
+  const add=r=>{if(r&&!r.error&&Array.isArray(r.data))r.data.forEach(x=>{if(x&&x.id!=null&&x.path&&x.status!=='rejected')all.set(String(x.id),x)})};
+  // fonds approuvés par les admins (nom de la fonction SQL possible : list_wallpapers, sinon lecture directe de la table)
+  try{let r=await sb.rpc('list_wallpapers');if(r.error)r=await sb.from('wallpapers').select('*').eq('status','approved');add(r)}catch(_){}
+  // mes propres fonds (visibles par moi dès l'envoi, même en attente)
+  try{add(await sb.rpc('my_wallpapers'))}catch(_){}
+  wallpaperList=[...all.values()];wallpaperUrl={};
+  wallpaperList.forEach(x=>{wallpaperUrl[x.id]=wpUrl(x.path)});
 }
 
 /* ---------- Préférences d'apparence ---------- */
@@ -1238,7 +1238,7 @@ $('wpsend').onclick=async()=>{
     const up=await sb.storage.from('wallpapers').upload(path,wpBlob,{contentType:wpBlob.type});if(up.error)throw up.error;
     const r=await sb.rpc('submit_wallpaper',{p_path:path,p_name:$('wpname').value.trim()});if(r.error)throw r.error;
     $('wpmsg').textContent='Envoyé aux administrateurs. Vous le verrez apparaître dans la galerie commune une fois approuvé.';
-    wpBlob=null;renderMyWallpapers();
+    wpBlob=null;renderMyWallpapers();await loadWallpapers();buildAppearance();
   }catch(err){$('wpmsg').textContent='Échec : '+(err.message||'envoi impossible')}
 };
 
