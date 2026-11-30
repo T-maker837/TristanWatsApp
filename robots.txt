@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://t-maker837.github.io/TristanWatsApp/sitemap.xml
