@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr"><head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TristanWhatsApp (TristanWatsApp) — Messagerie en ligne gratuite</title>
 <meta name="description" content="TristanWhatsApp (TristanWatsApp) est une messagerie en ligne gratuite et personnalisable : salons publics, messages privés, appels vidéo, partage d’écran, sondages et réactions.">
@@ -314,9 +315,9 @@ html[data-wp=custom] #list,html[data-wp=custom] #prev{background-image:var(--wp-
 <div id="fatal" class="hide" style="margin:auto;padding:24px;max-width:90%;text-align:center"><h2>Le site ne peut pas démarrer</h2><p id="fmsg"></p></div>
 <div id="cfg" class="hide"><h2>Configuration requise</h2><p>Renseignez <b>SUPABASE_URL</b> et <b>SUPABASE_KEY</b> en haut du script de <code>index.html</code> (voir le README).</p></div>
 <div id="terms" class="hide"><div class="top"><b>Conditions d’utilisation</b></div><div id="termsb"></div>
-<div id="termsf"><label><input type="checkbox" id="tok"> <span>J’ai lu et j’accepte les conditions d’utilisation, y compris la partie sur le partage d’écran et son enregistrement.</span></label><div class="row b"><button id="tclose" class="pill ghost hide">Fermer</button><button id="taccept" class="pill" disabled>Accepter et continuer</button></div></div></div>
+<div id="termsf"><label><input type="checkbox" id="tok"> <span>J’ai lu et j’accepte les conditions d’utilisation, y compris la partie sur le partage d’écran et son enregistrement.</span></label><div class="row b"><button id="tclose" class="pill ghost hide">Fermer</button><button id="taccept" class="pill" disabled="disabled">Accepter et continuer</button></div></div></div>
 <div id="auth" class="hide">
-  <div class="logo" id="logo"></div><h1 style="margin:0;font-size:1.5em">TristanWhatsApp</h1><p id="authp">Messagerie en ligne gratuite : discutez avec tous vos contacts, en direct.</p>
+  <div class="logo" id="logo" data-deco="🕎"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></div><h1 style="margin:0;font-size:1.5em">TristanWhatsApp</h1><p id="authp">🕎 Joyeux Hanoucca !</p>
   <input id="pseudo" class="hide" placeholder="Pseudo" maxlength="24" autocomplete="nickname">
   <input id="email" type="email" placeholder="E-mail" autocomplete="email">
   <input id="pass" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password">
@@ -326,19 +327,19 @@ html[data-wp=custom] #list,html[data-wp=custom] #prev{background-image:var(--wp-
 <small><button class="tlink" id="tview" type="button">Lire les conditions d’utilisation</button></small>
 </div>
 <header class="hide" id="head">
-  <span id="rbwrap"><button class="ibtn" id="rb" aria-label="Conversations"></button><span class="ndot hide" id="rbdot"></span></span>
-  <div class="who" id="who"><div class="av" id="hav"></div><div class="wt"><b id="title">general<span class="dk" id="hdk"></span></b><small id="st">…</small></div></div>
-  <button class="ibtn" id="vc" aria-label="Appel vidéo"></button><button class="ibtn hide" id="adv" aria-label="Calendrier de l’avent" title="Calendrier de l’avent"></button><button class="ibtn hide" id="ad" aria-label="Administration"></button><button class="ibtn" id="ac" aria-label="Mon compte"></button>
+  <span id="rbwrap"><button class="ibtn" id="rb" aria-label="Conversations"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></button><span class="ndot hide" id="rbdot"></span></span>
+  <div class="who" id="who"><div class="av" id="hav"></div><div class="wt"><b id="title">general<span class="dk" id="hdk"> 🕎</span></b><small id="st">…</small></div></div>
+  <button class="ibtn" id="vc" aria-label="Appel vidéo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"></rect><path d="m15 10 6-3v10l-6-3z"></path></svg></button><button class="ibtn" id="adv" aria-label="Calendrier de l’avent" title="Calendrier de l’avent"></button><button class="ibtn hide" id="ad" aria-label="Administration"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"></path></svg></button><button class="ibtn" id="ac" aria-label="Mon compte"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"></path></svg></button>
 </header>
-<div id="decobar" class="hide"><span id="dbt"></span><button class="ibtn" id="dbx" aria-label="Masquer">×</button></div>
-<div id="home" class="hide"><div class="top"><button class="ibtn" id="hx" aria-label="Fermer"></button><b>Conversations</b></div>
+<div id="decobar" class="hide"><span id="dbt">🕎 Joyeux Hanoucca !</span><button class="ibtn" id="dbx" aria-label="Masquer">×</button></div>
+<div id="home" class="hide"><div class="top"><button class="ibtn" id="hx" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><b>Conversations</b></div>
 <div class="tabs"><button id="hs" class="on">Salons</button><button id="hc">Contacts</button></div>
 <div class="srch"><input id="hq" placeholder="Rechercher ou créer un salon"><button class="pill" id="hgo">Rejoindre</button></div><div id="hl"></div></div>
 <div id="lb" class="hide"><div class="top"><span id="lbn"></span><a id="lbo">Ouvrir</a><a id="lbd">Télécharger</a><b id="lbx" aria-label="Fermer">×</b></div><div class="box" id="lbb"></div></div>
-<div id="acc" class="hide"><div class="top"><button class="ibtn" id="acx" aria-label="Fermer"></button><b>Mon compte</b></div>
+<div id="acc" class="hide"><div class="top"><button class="ibtn" id="acx" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><b>Mon compte</b></div>
 <div id="accb">
 <h3>Profil</h3>
-<div class="prof"><div class="profpic"><div class="av big" id="acav"></div><div class="edit" id="acavedit"></div><input type="file" id="acavfile" accept="image/png,image/jpeg,image/webp" class="hide"></div><div><b id="acname"></b><small id="acmail"></small><div class="fr" style="margin-top:6px"><button class="pill" id="acavbtn">Changer la photo</button><button class="pill ghost hide" id="acavdel">Retirer</button></div></div></div>
+<div class="prof"><div class="profpic"><div class="av big" id="acav"></div><div class="edit" id="acavedit"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></div><input type="file" id="acavfile" accept="image/png,image/jpeg,image/webp" class="hide"></div><div><b id="acname"></b><small id="acmail"></small><div class="fr" style="margin-top:6px"><button class="pill" id="acavbtn">Changer la photo</button><button class="pill ghost hide" id="acavdel">Retirer</button></div></div></div>
 <label>Pseudo</label><div class="fr"><input id="acn" maxlength="24"><button class="pill" id="acns">Enregistrer</button></div>
 <label>Nouveau mot de passe</label><div class="fr"><input id="acp" type="password" placeholder="6 caractères minimum" autocomplete="new-password"><button class="pill" id="acps">Changer</button></div>
 <small id="acmsg" style="display:block;margin-top:8px;color:var(--sub)"></small>
@@ -349,17 +350,17 @@ html[data-wp=custom] #list,html[data-wp=custom] #prev{background-image:var(--wp-
 <h3>Assistant IA (optionnel)</h3>
 <div id="aib"></div>
 <h3>Légal</h3>
-<button class="acb" id="acterms"></button>
+<button class="acb" id="acterms"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg></button>
 <h3>Informations</h3>
-<button class="acb" id="acabout"></button>
+<button class="acb" id="acabout"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1.3v5H11"></path></svg></button>
 <h3>Aide et session</h3>
-<button class="acb" id="rp"></button><button class="acb" id="out"></button>
+<button class="acb" id="rp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4m0 0h11l-2 4 2 4H5"></path></svg><span>Signaler un problème</span></button><button class="acb" id="out"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"></path></svg><span>Se déconnecter</span></button>
 </div></div>
 <div id="um" class="hide modal"><div class="card"><b id="umt"></b>
 <input id="umn" type="text" placeholder="Pseudo" maxlength="24"><input id="ume" type="email" placeholder="E-mail" autocomplete="off"><input id="ump" type="password" placeholder="Mot de passe" autocomplete="new-password">
 <label class="chk"><input type="checkbox" id="uma"> Administrateur</label><small id="ums"></small>
 <div class="row"><button id="umc" style="background:#667781">Annuler</button><button id="umok">Enregistrer</button></div></div></div>
-<div id="adm" class="hide"><div class="top"><b>Administration</b><a id="ax" aria-label="Fermer">×</a></div>
+<div id="adm" class="hide"><div class="top"><b>Administration</b><a id="ax" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
 <div class="tabs" id="atabs"></div>
 <div class="srch" id="asw"><input id="as" placeholder="Rechercher un utilisateur…"><button class="pill" id="auc">＋ Créer</button></div><div id="al"></div></div>
 <div id="rep" class="hide"><div class="card"><b>Signaler un problème</b>
@@ -397,7 +398,7 @@ optionnel, décorations de saison — et quelques surprises cachées dans la zon
 <div class="row"><button id="pcancel" style="background:#667781">Annuler</button><button id="pcreate">Publier</button></div>
 </div></div>
 <div id="emj" class="hide modal"><div class="card"><b>Réagir</b><div class="emjg" id="emjs"></div><div class="row"><button id="emjx" style="background:#667781">Fermer</button></div></div></div>
-<div id="advcal" class="hide"><div class="top"><button class="ibtn" id="advx" aria-label="Fermer"></button><b>Calendrier de l’avent</b></div>
+<div id="advcal" class="hide"><div class="top"><button class="ibtn" id="advx" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><b>Calendrier de l’avent</b></div>
 <p>Ouvrez une case pour revoir sa décoration. Les jours à venir restent une surprise.</p>
 <div id="advgrid"></div></div>
 <div id="advrv" class="hide"></div>
@@ -413,9 +414,9 @@ optionnel, décorations de saison — et quelques surprises cachées dans la zon
 <small id="rcw"></small>
 <div class="row"><button id="rco">Ouvrir le site</button><button id="rcsend">Envoyer dans la discussion</button><button id="rcx" style="background:#667781">Fermer</button></div></div></div>
 <div id="callbar" class="hide"><span id="cbt"></span><button id="cbj">Rejoindre</button></div>
-<div id="call" class="hide"><div id="recbar" class="hide"><span class="dot"></span><span id="recbt"></span><button id="recstop" class="hide">Arrêter mon enregistrement</button></div><div id="stage"></div><div id="thumbs"></div><div id="ctl"><button id="mic" aria-label="Micro">🎤</button><button id="cam" aria-label="Caméra">📷</button><button id="scr" aria-label="Partager l’écran" title="Partager l’écran"></button><button id="ptr" class="hide" aria-label="Pointeur" title="Montrer un point sur l’écran partagé"></button><button id="rc" aria-label="Contrôle à distance" title="Prendre le contrôle à distance"></button><button id="rec" class="hide" aria-label="Enregistrer" title="Enregistrer l’écran partagé"></button><button id="hang" aria-label="Raccrocher">📞</button></div></div>
+<div id="call" class="hide"><div id="recbar" class="hide"><span class="dot"></span><span id="recbt"></span><button id="recstop" class="hide">Arrêter mon enregistrement</button></div><div id="stage"></div><div id="thumbs"></div><div id="ctl"><button id="mic" aria-label="Micro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button><button id="cam" aria-label="Caméra"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"></rect><path d="m15 10 6-3v10l-6-3z"></path></svg></button><button id="scr" aria-label="Partager l’écran" title="Partager l’écran"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></button><button id="ptr" class="hide" aria-label="Pointeur" title="Montrer un point sur l’écran partagé"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button><button id="rc" aria-label="Contrôle à distance" title="Prendre le contrôle à distance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7-6 2-2 6z"></path></svg></button><button id="rec" class="hide" aria-label="Enregistrer" title="Enregistrer l’écran partagé"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"></circle></svg></button><button id="hang" aria-label="Raccrocher"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c5-5 13-5 18 0l-2 3-3.5-1.5v-2.5c-2-.7-5-.7-7 0v2.5L5 18z"></path></svg></button></div></div>
 <div id="list" class="hide"></div>
-<div class="bar hide" id="bar"><input type="file" id="file" class="hide"><div class="comp"><button class="ibtn" id="clip" aria-label="Joindre un fichier"></button><button class="ibtn" id="pollbtn" aria-label="Créer un sondage"></button><textarea id="in" rows="1" placeholder="Écrire un message"></textarea><button class="ibtn hide" id="ai" aria-label="Suggérer une réponse avec l’IA" title="Suggérer une réponse avec l’IA"></button></div><button class="send" id="go" aria-label="Envoyer"></button></div>
+<div class="bar hide" id="bar"><input type="file" id="file" class="hide"><div class="comp"><button class="ibtn" id="clip" aria-label="Joindre un fichier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17a2 2 0 0 1-3-3l7-7"></path></svg></button><button class="ibtn" id="pollbtn" aria-label="Créer un sondage"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg></button><textarea id="in" rows="1" placeholder="Écrire un message" style="height: 0px;"></textarea><button class="ibtn" id="ai" aria-label="Suggérer une réponse avec l’IA" title="Suggérer une réponse avec l’IA"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg></button></div><button class="send" id="go" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"></path></svg></button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL='https://qnvcwkhooozsebrwzclj.supabase.co';
@@ -449,6 +450,16 @@ $('rp').innerHTML=ico('flag')+'<span>Signaler un problème</span>';$('out').inne
 const hue=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.codePointAt(0))%360;return h};
 const initials=n=>(String(n).replace(/^[^\p{L}\p{N}]+/u,'').slice(0,2)||'?').toUpperCase();
 let avatarUrl={},myAvatarPath=null;
+let wallpaperList=[],wallpaperUrl={};
+const wpUrl=p=>{try{return sb.storage.from('wallpapers').getPublicUrl(p).data.publicUrl}catch(_){return''}};
+async function loadWallpapers(){
+  for(const fn of ['list_wallpapers','approved_wallpapers','list_approved_wallpapers']){
+    try{
+      const {data,error}=await sb.rpc(fn);
+      if(!error&&Array.isArray(data)){wallpaperList=data;wallpaperUrl={};data.forEach(x=>{wallpaperUrl[x.id]=wpUrl(x.path)});return}
+    }catch(_){}
+  }
+}
 function pubUrl(path){try{return sb.storage.from('avatars').getPublicUrl(path).data.publicUrl}catch(_){return null}}
 function paintAv(e,name,uid){
   if(uid&&avatarUrl[uid]){e.textContent='';e.style.background='transparent';const im=document.createElement('img');im.src=avatarUrl[uid];im.alt='';im.loading='lazy';e.append(im);return}
@@ -476,7 +487,10 @@ function applyPrefs(){
   s.setProperty('--p',HEX.test(prefs.accent)?prefs.accent:DEF.accent);
   if(HEX.test(prefs.mine)){s.setProperty('--mine',prefs.mine);s.setProperty('--minet',lum(prefs.mine)>.5?'#111b21':'#fff')}
   else{s.removeProperty('--mine');s.removeProperty('--minet')}
-  h.dataset.bubble=prefs.bubble;h.dataset.fs=prefs.fs;h.dataset.wp=prefs.wp;
+  h.dataset.bubble=prefs.bubble;h.dataset.fs=prefs.fs;
+  const wp=String(prefs.wp||'dots');
+  if(wp.startsWith('custom:')&&wallpaperUrl[wp.slice(7)]){s.setProperty('--wp-url',"url('"+wallpaperUrl[wp.slice(7)]+"')");h.dataset.wp='custom'}
+  else{s.removeProperty('--wp-url');h.dataset.wp=wp.startsWith('custom:')?'dots':wp}
   const ab=$('ai');if(ab)ab.classList.toggle('hide',!prefs.ai);
 }
 applyPrefs();
@@ -866,7 +880,7 @@ async function doStart(session){
   if(aiCfg.uid&&aiCfg.uid!==me)aiCfg={p:'pollinations',u:AIP.pollinations.u,m:AIP.pollinations.m,key:'',keep:true,sync:false};
   aiCfg.uid=me;saveAi(true);
   sb.rpc('my_ai_cfg').then(({data})=>{if(data&&/^https:\/\//.test(data.u||'')){aiCfg={...aiCfg,p:AIP[data.p]?data.p:'custom',u:data.u,m:data.m||'',key:data.key||'',sync:true};saveAi(true);if(!$('acc').classList.contains('hide'))buildAI()}});
-  fetchDeco();watchGlobal();loadAvatarCache();loadWallpapers().then(applyPrefs);
+  fetchDeco();watchGlobal();loadAvatarCache();try{loadWallpapers().then(applyPrefs).catch(()=>{})}catch(_){}
   sb.rpc('my_profile').then(({data})=>{if(data&&data.avatar){myAvatarPath=data.avatar;avatarUrl[me]=pubUrl(data.avatar);if(!$('acc').classList.contains('hide'))openAcc();render()}});
   if(!(await loadStatus()))return;
   showChat(true);goOnline();const sr=localStorage.getItem('rm')||'general';openRoom(sr,localStorage.getItem('rml')||sr,localStorage.getItem('rmp')||null);
@@ -1882,4 +1896,5 @@ $('rcsend').onclick=async()=>{
 $('vc').onclick=joinCall;$('cbj').onclick=joinCall;$('hang').onclick=hang;
 $('mic').onclick=e=>toggle('audio',e.currentTarget);$('cam').onclick=e=>toggle('video',e.currentTarget);
 }
-</script></body></html>
+</script>
+</body></html>
