@@ -367,6 +367,12 @@ html[data-wp=custom] #list,html[data-wp=custom] #prev{background-image:var(--wp-
 <input id="rpa" maxlength="48" placeholder="Pseudo concerné (facultatif)">
 <textarea id="rpt" rows="4" maxlength="2000" placeholder="Décrivez le problème"></textarea>
 <small id="rps"></small><div class="row"><button id="rpc" style="background:#667781">Annuler</button><button id="rpsend">Envoyer</button></div></div></div>
+<div id="wpg" class="hide modal"><div class="card" style="max-height:88vh;overflow:auto">
+<b>Fonds de discussion</b>
+<div class="wpgal" id="wpgl"></div>
+<small id="wpgn"></small>
+<div class="row"><button id="wpgnew" style="background:var(--p)">Créer un fond</button><button id="wpgx" style="background:#667781">Fermer</button></div>
+</div></div>
 <div id="wp" class="hide modal"><div class="card" style="max-height:88vh;overflow:auto">
 <b>Créer un fond de discussion</b>
 <input id="wpfile" type="file" accept="image/png,image/jpeg,image/webp" class="hide">
@@ -514,12 +520,8 @@ function buildAppearance(){
     const box=mk('div');const g=mk('div','seg');
     OPT.wp.forEach(([v,t])=>{const b=mk('button',prefs.wp===v?'on':'',t);b.onclick=()=>setPref('wp',v);g.append(b)});
     box.append(g);
-    if(wallpaperList.length){
-      const gal=mk('div','wpgal');gal.style.marginTop='8px';
-      wallpaperList.forEach(x=>{const c=mk('div','wpcard'+(prefs.wp==='custom:'+x.id?' on':''));c.style.backgroundImage="url('"+(wallpaperUrl[x.id]||'')+"')";c.title=x.name||'Fond communautaire';c.onclick=()=>setPref('wp','custom:'+x.id);gal.append(c)});
-      box.append(gal);
-    }
-    const cb=mk('button','pill ghost','🖼 Créer un fond');cb.style.marginTop='8px';cb.onclick=openWp;box.append(cb);
+    const cur=String(prefs.wp||'').startsWith('custom:')?wallpaperList.find(x=>'custom:'+x.id===prefs.wp):null;
+    const gb=mk('button','pill ghost','🖼 Choisir un fond'+(wallpaperList.length?' ('+wallpaperList.length+')':'')+(cur?' — '+(cur.name||'communautaire'):''));gb.style.marginTop='8px';gb.onclick=openWpGal;box.append(gb);
     return box;
   })());sec('Décorations de saison et de fêtes',seg('deco'));sec('Son des nouveaux messages',(()=>{const g=mk('div','seg');[[true,'Activé'],[false,'Désactivé']].forEach(([v,t])=>{const b=mk('button',prefs.sound===v?'on':'',t);b.onclick=()=>setPref('sound',v);g.append(b)});return g})());
 }
@@ -900,7 +902,7 @@ async function loadStatus(){
   if(data[0].is_blk){alert('Votre compte a été bloqué par un administrateur.');sb.auth.signOut();return false}
   const was=isAdmin;isAdmin=!!data[0].is_adm;$('ad').classList.toggle('hide',!isAdmin);if(was!==isAdmin&&me)render();return true;
 }
-function stopAll(){if(typeof aiCfg!=='undefined'&&aiCfg.keep===false){aiCfg.key='';localStorage.removeItem('aicfg')}if(onCh){sb.removeChannel(onCh);onCh=null}if(globalCh){sb.removeChannel(globalCh);globalCh=null}onlineSet=new Set();$('home').classList.add('hide');me=null;isAdmin=false;$('ad').classList.add('hide');['adm','rep','acc','um','pv'].forEach(i=>$(i).classList.add('hide'));clearInterval(pollT);clearInterval(statT);if(rtCh){sb.removeChannel(rtCh);rtCh=null}hang();unwatchCall();msgs=[];seen.clear();last=0;showChat(false)}
+function stopAll(){if(typeof aiCfg!=='undefined'&&aiCfg.keep===false){aiCfg.key='';localStorage.removeItem('aicfg')}if(onCh){sb.removeChannel(onCh);onCh=null}if(globalCh){sb.removeChannel(globalCh);globalCh=null}onlineSet=new Set();$('home').classList.add('hide');me=null;isAdmin=false;$('ad').classList.add('hide');['adm','rep','acc','um','pv','wpg'].forEach(i=>$(i).classList.add('hide'));clearInterval(pollT);clearInterval(statT);if(rtCh){sb.removeChannel(rtCh);rtCh=null}hang();unwatchCall();msgs=[];seen.clear();last=0;showChat(false)}
 sb.auth.onAuthStateChange((ev,s)=>{if(s&&!me)start(s);else if(!s&&me)stopAll()});
 sb.auth.getSession().then(({data})=>{booted=true;if(data.session)start(data.session);else showChat(false)});
 $('sw').onclick=()=>{reg=!reg;$('pseudo').classList.toggle('hide',!reg);$('ok').textContent=reg?'Créer le compte':'Se connecter';$('sw').textContent=reg?'Déjà un compte ? Se connecter':'Pas de compte ? Créer un compte'};
@@ -1234,6 +1236,16 @@ function openWp(){
   if(wpUrlPreview){URL.revokeObjectURL(wpUrlPreview);wpUrlPreview=null}
   $('wp').classList.remove('hide');renderMyWallpapers();
 }
+/* ---------- Fenêtre des fonds de discussion ---------- */
+function renderWpGal(){
+  const g=$('wpgl');g.textContent='';
+  const none=mk('div','wpcard'+(!String(prefs.wp||'').startsWith('custom:')?' on':''));none.append(mk('div','none','Aucun'));none.title='Fond par défaut';none.onclick=()=>{setPref('wp','dots');renderWpGal()};g.append(none);
+  wallpaperList.forEach(x=>{const c=mk('div','wpcard'+(prefs.wp==='custom:'+x.id?' on':''));c.style.backgroundImage="url('"+(wallpaperUrl[x.id]||'')+"')";c.title=x.name||'Fond communautaire';c.onclick=()=>{setPref('wp','custom:'+x.id);renderWpGal()};g.append(c)});
+  $('wpgn').textContent=wallpaperList.length?'':'Aucun fond commun pour le moment. Créez le vôtre et proposez-le aux administrateurs.';
+}
+function openWpGal(){renderWpGal();$('wpg').classList.remove('hide')}
+$('wpgx').onclick=()=>$('wpg').classList.add('hide');
+$('wpgnew').onclick=()=>{$('wpg').classList.add('hide');openWp()};
 $('wpclose').onclick=()=>$('wp').classList.add('hide');
 $('wppick').onclick=()=>$('wpfile').click();
 $('wpfile').onchange=e=>{
