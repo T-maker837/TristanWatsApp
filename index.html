@@ -339,7 +339,7 @@ html[data-wp=custom] #list,html[data-wp=custom] #prev{background-image:var(--wp-
 <div id="acc" class="hide"><div class="top"><button class="ibtn" id="acx" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><b>Mon compte</b></div>
 <div id="accb">
 <h3>Profil</h3>
-<div class="prof"><div class="profpic"><div class="av big" id="acav"></div><div class="edit" id="acavedit"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></div><input type="file" id="acavfile" accept="image/png,image/jpeg,image/webp" class="hide"></div><div><b id="acname"></b><small id="acmail"></small><div class="fr" style="margin-top:6px"><button class="pill" id="acavbtn">Changer la photo</button><button class="pill ghost hide" id="acavdel">Retirer</button></div></div></div>
+<div class="prof"><div class="profpic"><div class="av big" id="acav"></div><div class="edit" id="acavedit"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></div><input type="file" id="acavfile" accept="image/*" class="hide"></div><div><b id="acname"></b><small id="acmail"></small><div class="fr" style="margin-top:6px"><button class="pill" id="acavbtn">Changer la photo</button><button class="pill ghost hide" id="acavdel">Retirer</button></div></div></div>
 <label>Pseudo</label><div class="fr"><input id="acn" maxlength="24"><button class="pill" id="acns">Enregistrer</button></div>
 <label>Nouveau mot de passe</label><div class="fr"><input id="acp" type="password" placeholder="6 caractères minimum" autocomplete="new-password"><button class="pill" id="acps">Changer</button></div>
 <small id="acmsg" style="display:block;margin-top:8px;color:var(--sub)"></small>
@@ -542,14 +542,23 @@ $('acps').onclick=async()=>{
   const {error}=await sb.auth.updateUser({password:p});if(error){accMsg(error.message);return}$('acp').value='';accMsg('Mot de passe modifié.');
 };
 $('acavbtn').onclick=$('acavedit').onclick=()=>$('acavfile').click();
+function loadImg(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('image illisible ou format non pris en charge'))};i.src=u})}
+async function avatarBlob(f){
+  const im=await loadImg(f),w=im.naturalWidth,h=im.naturalHeight,s=Math.min(w,h),S=384;
+  const cv=document.createElement('canvas');cv.width=cv.height=S;
+  cv.getContext('2d').drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,S,S);
+  return new Promise((ok,ko)=>cv.toBlob(b=>b?ok(b):ko(new Error('conversion impossible')),'image/jpeg',.85));
+}
 $('acavfile').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){accMsg('Formats acceptés : PNG, JPEG ou WebP.');return}
-  if(f.size>5*1024*1024){accMsg('Image trop volumineuse (5 Mo maximum).');return}
+  if(f.type&&!/^image\//.test(f.type)){accMsg('Ce fichier n’est pas une image.');return}
+  if(f.size>25*1024*1024){accMsg('Image trop volumineuse (25 Mo maximum).');return}
   accMsg('Envoi de la photo…');
-  const ext=(f.type.split('/')[1]||'jpg').replace('jpeg','jpg'),path=me+'/avatar-'+Date.now()+'.'+ext;
-  const up=await sb.storage.from('avatars').upload(path,f,{contentType:f.type,upsert:true});
-  if(up.error){accMsg('Échec de l’envoi du fichier : '+up.error.message);return}
+  let blob;try{blob=await avatarBlob(f)}catch(err){accMsg('Image inutilisable : '+err.message);return}
+  const path=me+'/avatar-'+Date.now()+'.jpg';
+  const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg'});
+  if(up.error){accMsg('Échec de l’envoi du fichier : '+up.error.message+' (avez-vous exécuté avatars.sql ?)');return}
   const r=await sb.rpc('set_my_avatar',{p_path:path});
   if(r.error){accMsg('Fichier envoyé, mais échec de l’enregistrement sur le profil : '+r.error.message);sb.storage.from('avatars').remove([path]);return}
   const oldPath=myAvatarPath;myAvatarPath=path;avatarUrl[me]=pubUrl(path);
