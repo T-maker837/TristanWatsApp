@@ -224,6 +224,7 @@ html[data-wp=grad] #list,html[data-wp=grad] #prev{background-image:linear-gradie
 .af{display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap}
 .af input,.af select,.af textarea{flex:1;min-width:120px;background:var(--bar);border:0;border-radius:12px;padding:10px 12px;color:var(--text);font:inherit}
 .af.col{flex-direction:column}.af .pill{flex:none;padding:10px 16px}
+#modnote{padding:9px 14px;text-align:center;font-size:14px;font-weight:600;color:#fff;background:#6b7280}#modnote[data-k=maint]{background:#f57c00}#modnote[data-k=mute]{background:#d33}
 #annbar{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;color:#fff;font-size:14px;font-weight:600;background:#1e88e5;position:relative;z-index:7}
 #annbar[data-lv=warn]{background:#f57c00}#annbar[data-lv=alert]{background:#d33}
 #annbar span{flex:1;text-align:center}#annbar .ibtn{color:#fff;width:30px;height:30px;font-size:20px}
@@ -439,6 +440,7 @@ optionnel, décorations de saison — et quelques surprises cachées dans la zon
 <div id="call" class="hide"><div id="recbar" class="hide"><span class="dot"></span><span id="recbt"></span><button id="recstop" class="hide">Arrêter mon enregistrement</button></div><div id="stage"></div><div id="thumbs"></div><div id="ctl"><button id="mic" aria-label="Micro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button><button id="cam" aria-label="Caméra"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"></rect><path d="m15 10 6-3v10l-6-3z"></path></svg></button><button id="scr" aria-label="Partager l’écran" title="Partager l’écran"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></button><button id="ptr" class="hide" aria-label="Pointeur" title="Montrer un point sur l’écran partagé"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button><button id="rc" aria-label="Contrôle à distance" title="Prendre le contrôle à distance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7-6 2-2 6z"></path></svg></button><button id="rec" class="hide" aria-label="Enregistrer" title="Enregistrer l’écran partagé"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"></circle></svg></button><button id="hang" aria-label="Raccrocher"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c5-5 13-5 18 0l-2 3-3.5-1.5v-2.5c-2-.7-5-.7-7 0v2.5L5 18z"></path></svg></button></div></div>
 <div id="sbar" class="hide"><input id="sqi" placeholder="Rechercher dans la discussion" maxlength="80"><span id="sqn"></span><button class="ibtn" id="sqx" aria-label="Fermer la recherche">×</button></div>
 <div id="list" class="hide"></div>
+<div id="modnote" class="hide"></div>
 <div class="bar hide" id="bar"><input type="file" id="file" class="hide"><div class="comp"><button class="ibtn" id="clip" aria-label="Joindre un fichier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17a2 2 0 0 1-3-3l7-7"></path></svg></button><button class="ibtn" id="pollbtn" aria-label="Créer un sondage"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg></button><button class="ibtn" id="emobtn" aria-label="Emoji" title="Emoji"></button><textarea id="in" rows="1" placeholder="Écrire un message" style="height: 0px;"></textarea><button class="ibtn" id="ai" aria-label="Suggérer une réponse avec l’IA" title="Suggérer une réponse avec l’IA"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg></button></div><button class="send" id="go" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"></path></svg></button></div>
 <button id="down" class="hide" aria-label="Aller au dernier message">↓</button><div id="emop" class="hide"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -814,6 +816,39 @@ function applyDeco(){
   if(DC.id!==id){DC.id=id;if(th)dcStart(id);else dcStop()}
 }
 $('dbx').onclick=()=>{try{sessionStorage.setItem('deco-x-'+decoTheme()+'-'+new Date().toDateString(),'1')}catch(_){}$('decobar').classList.add('hide')};
+/* ---------- Modération : maintenance, salons en lecture seule, sourdine ---------- */
+let mod={maint:false,text:'',locked:[],muteUntil:null,muteReason:''};
+function muteActive(){return !!(mod.muteUntil&&new Date(mod.muteUntil)>new Date())}
+function writeBlock(){
+  if(isAdmin)return null;
+  if(mod.maint)return{k:'maint',t:'🔧 Maintenance'+(mod.text?' : '+mod.text:' en cours')+' — l’envoi de messages est désactivé.'};
+  if(muteActive())return{k:'mute',t:'🔇 Vous êtes en sourdine jusqu’à '+fdt(mod.muteUntil)+(mod.muteReason?' ('+mod.muteReason+')':'')+'.'};
+  if(mod.locked.includes(rm))return{k:'lock',t:'🔒 Ce salon est en lecture seule.'};
+  return null;
+}
+function applyMod(){
+  const n=$('modnote');if(!n)return;
+  const blk=writeBlock();let note=blk;
+  if(!note&&isAdmin){
+    if(mod.maint)note={k:'maint',t:'🔧 Mode maintenance activé — vous pouvez écrire car vous êtes administrateur.'};
+    else if(mod.locked.includes(rm))note={k:'lock',t:'🔒 Salon en lecture seule — vous pouvez écrire car vous êtes administrateur.'};
+  }
+  n.classList.toggle('hide',!note||document.body.classList.contains('out'));
+  if(note){n.textContent=note.t;n.dataset.k=note.k}
+  ['in','go','clip','pollbtn','emobtn','ai'].forEach(i=>{const e=$(i);if(e)e.disabled=!!blk});
+  $('in').placeholder=blk?'Écriture désactivée':'Écrire un message';
+}
+async function fetchMod(){
+  try{const {data,error}=await sb.rpc('get_moderation');
+    if(!error&&data){mod={maint:!!data.maint_on,text:String(data.maint_text||''),locked:Array.isArray(data.locked)?data.locked:[],muteUntil:data.mute_until||null,muteReason:data.mute_reason||''}}
+  }catch(_){}
+  applyMod();
+}
+function sendErr(error){
+  const m=(error&&error.message)||'';
+  if(/sourdine|lecture seule|maintenance/i.test(m)){fetchMod();return m}
+  return 'Envoi impossible';
+}
 let siteAnn={on:false,text:'',level:'info',until:''};
 function applyAnn(){
   const a=siteAnn,bar=$('annbar');let show=!!(a.on&&a.text);
@@ -896,7 +931,7 @@ async function needsTerms(){
 
 /* ---------- Connexion ---------- */
 showChat(false);
-function showChat(on){document.body.classList.toggle('out',!on);applyDeco();['head','list','bar'].forEach(i=>$(i).classList.toggle('hide',!on));$('auth').classList.toggle('hide',on)}
+function showChat(on){document.body.classList.toggle('out',!on);try{applyMod()}catch(_){}applyDeco();['head','list','bar'].forEach(i=>$(i).classList.toggle('hide',!on));$('auth').classList.toggle('hide',on)}
 let pendingSession=null;
 async function resumeStart(){const s=pendingSession;pendingSession=null;if(s)await doStart(s)}
 async function start(session){
@@ -909,7 +944,7 @@ async function doStart(session){
   if(aiCfg.uid&&aiCfg.uid!==me)aiCfg={p:'pollinations',u:AIP.pollinations.u,m:AIP.pollinations.m,key:'',keep:true,sync:false};
   aiCfg.uid=me;saveAi(true);
   sb.rpc('my_ai_cfg').then(({data})=>{if(data&&/^https:\/\//.test(data.u||'')){aiCfg={...aiCfg,p:AIP[data.p]?data.p:'custom',u:data.u,m:data.m||'',key:data.key||'',sync:true};saveAi(true);if(!$('acc').classList.contains('hide'))buildAI()}});
-  fetchDeco();watchGlobal();loadAvatarCache();try{loadWallpapers().then(applyPrefs).catch(()=>{})}catch(_){}
+  fetchDeco();fetchMod();watchGlobal();loadAvatarCache();try{loadWallpapers().then(applyPrefs).catch(()=>{})}catch(_){}
   sb.rpc('my_profile').then(({data})=>{if(data&&data.avatar){myAvatarPath=data.avatar;avatarUrl[me]=pubUrl(data.avatar);if(!$('acc').classList.contains('hide'))openAcc();render()}});
   if(!(await loadStatus()))return;
   showChat(true);goOnline();const sr=localStorage.getItem('rm')||'general';openRoom(sr,localStorage.getItem('rml')||sr,localStorage.getItem('rmp')||null);
@@ -918,7 +953,7 @@ async function doStart(session){
 async function loadStatus(){
   const {data,error}=await sb.rpc('my_status');if(error||!data||!data[0])return true;
   if(data[0].is_blk){alert('Votre compte a été bloqué par un administrateur.');sb.auth.signOut();return false}
-  const was=isAdmin;isAdmin=!!data[0].is_adm;$('ad').classList.toggle('hide',!isAdmin);if(was!==isAdmin&&me)render();return true;
+  const was=isAdmin;isAdmin=!!data[0].is_adm;$('ad').classList.toggle('hide',!isAdmin);if(was!==isAdmin&&me)render();fetchMod();return true;
 }
 function stopAll(){if(typeof aiCfg!=='undefined'&&aiCfg.keep===false){aiCfg.key='';localStorage.removeItem('aicfg')}if(onCh){sb.removeChannel(onCh);onCh=null}if(globalCh){sb.removeChannel(globalCh);globalCh=null}onlineSet=new Set();$('home').classList.add('hide');me=null;isAdmin=false;$('ad').classList.add('hide');['adm','rep','acc','um','pv','wpg','emop','sbar','down'].forEach(i=>$(i).classList.add('hide'));clearInterval(pollT);clearInterval(statT);if(rtCh){sb.removeChannel(rtCh);rtCh=null}hang();unwatchCall();msgs=[];seen.clear();last=0;showChat(false)}
 sb.auth.onAuthStateChange((ev,s)=>{if(s&&!me)start(s);else if(!s&&me)stopAll()});
@@ -1195,7 +1230,7 @@ function openRoom(id,label,pr){clearReply();
     if(error){$('st').textContent='Hors ligne';return}idle();addMsgs(data,r);render()});
   if(rtCh)sb.removeChannel(rtCh);
   rtCh=sb.channel('msgs-'+r).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'room=eq.'+r},p=>{addMsgs([p.new],r);if(r===rm&&!document.hidden)markSeen(r,p.new.created_at)}).on('postgres_changes',{event:'DELETE',schema:'public',table:'messages'},p=>{if(p.old&&p.old.id!=null)removeMsg(p.old.id)}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'room=eq.'+r},p=>applyMsgUpdate(p.new.id,p.new)).on('broadcast',{event:'typing'},({payload})=>{if(payload.uid!==me)showTyping(payload.name)}).on('broadcast',{event:'fx'},({payload})=>{if(payload&&payload.type==='confetti')confettiBurst()}).subscribe();
-  watchCall();
+  watchCall();applyMod();
 }
 
 /* ---------- Petites commandes amusantes ---------- */
@@ -1209,7 +1244,7 @@ function confettiBurst(){
   }
   document.body.append(host);setTimeout(()=>host.remove(),2400);
 }
-async function sendPlain(text){const {error}=await sb.from('messages').insert({room:rm,text});if(error){$('st').textContent='Envoi impossible';return}poll()}
+async function sendPlain(text){if(writeBlock()){applyMod();return}const {error}=await sb.from('messages').insert({room:rm,text});if(error){$('st').textContent=sendErr(error);return}poll()}
 async function runCommand(cmd,arg){
   if(cmd==='export'){const t=msgs.map(m=>'['+new Date(m.created_at).toLocaleString('fr-FR')+'] '+m.name+' : '+(m.text||(m.file?'📎 '+m.file.name:m.poll?'📊 Sondage':''))).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='discussion-'+rm+'.txt';document.body.append(a);a.click();a.remove();return}
   if(cmd==='dice')return sendPlain('🎲 '+myName+' lance un dé… '+(1+Math.floor(Math.random()*6)));
@@ -1222,11 +1257,12 @@ async function runCommand(cmd,arg){
 }
 async function send(){
   const raw=$('in').value.trim();if(!raw)return;
+  if(writeBlock()){applyMod();return}
   const m=raw.match(/^\/(dice|coin|8ball|party|export)\b\s*(.*)$/i);
   $('in').value='';$('in').style.height='auto';saveDraft();
   if(m){await runCommand(m[1].toLowerCase(),m[2].trim());return}
   const out=replyTo?'↩ '+replyTo.name+' : '+replyTo.ex+'\n'+raw:raw;const {error}=await sb.from('messages').insert({room:rm,text:out});
-  if(error){$('in').value=raw;saveDraft();$('st').textContent='Envoi impossible';return}clearReply();poll();
+  if(error){$('in').value=raw;saveDraft();$('st').textContent=sendErr(error);return}clearReply();poll();
 }
 $('go').onclick=send;
 $('in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
@@ -1235,6 +1271,7 @@ $('in').addEventListener('input',e=>{e.target.style.height='auto';e.target.style
 /* ---------- Fichiers ---------- */
 $('clip').onclick=()=>$('file').click();
 async function sendFile(f,cap,clearInput){
+  if(writeBlock()){applyMod();return}
   if(f.size>50*1024*1024){alert('Fichier trop volumineux (50 Mo maximum).');return}
   $('st').textContent='Envoi…';
   try{
@@ -1242,7 +1279,7 @@ async function sendFile(f,cap,clearInput){
     let r=await sb.storage.from('files').upload(path,f,{contentType:f.type||'application/octet-stream'});if(r.error)throw r.error;
     r=await sb.from('messages').insert({room:rm,text:cap,file:{path,name:f.name,size:f.size,type:f.type}});if(r.error)throw r.error;
     if(clearInput){$('in').value='';$('in').style.height='auto'}idle();poll();
-  }catch(err){$('st').textContent='Échec : '+(err.message||'envoi')}
+  }catch(err){$('st').textContent=/sourdine|lecture seule|maintenance/i.test(err.message||'')?sendErr(err):'Échec : '+(err.message||'envoi')}
 }
 $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)sendFile(f,$('in').value.trim(),true)};
 
@@ -1494,8 +1531,8 @@ $('rpsend').onclick=async()=>{
 };
 
 /* ---------- Administration ---------- */
-const ATABS=[['dash','Tableau de bord'],['users','Utilisateurs'],['rooms','Salons'],['msgs','Messages'],['reports','Signalements'],['ann','Annonce'],['deco','Décorations'],['log','Journal'],['terms','Conditions'],['wall','Fonds d’écran'],['cast','Diffuser']];
-let admTab='dash',admUsers=[],admReports=[],admRooms=[],admMsgs=[],admLog=[],admStats=null,admUF='all',admRF='open',admRoomQ='',admMF={q:'',room:'',uid:'',uname:''},admWalls=[],admWF='pending';
+const ATABS=[['dash','Tableau de bord'],['users','Utilisateurs'],['rooms','Salons'],['msgs','Messages'],['reports','Signalements'],['ann','Annonce'],['deco','Décorations'],['log','Journal'],['terms','Conditions'],['wall','Fonds d’écran'],['cast','Diffuser'],['mod','Modération']];
+let admTab='dash',admUsers=[],admReports=[],admRooms=[],admMsgs=[],admLog=[],admStats=null,admUF='all',admRF='open',admRoomQ='',admMF={q:'',room:'',uid:'',uname:''},admWalls=[],admWF='pending',admMutes=[];
 let admUS='new',admLF='';
 function dlCsv(name,head,rows){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',b=new Blob(['\ufeff'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -1517,19 +1554,20 @@ async function admLoad(tab){
     if(tab==='terms')await loadTermsText();
     if(tab==='wall'){const r=await sb.rpc('admin_list_wallpapers',{p_status:null});chk(r);admWalls=r.data}
     if(tab==='dash'){const r=await sb.rpc('admin_stats');chk(r);admStats=r.data}
-    else if(tab==='users'){const r=await sb.rpc('admin_list_users');chk(r);admUsers=r.data}
+    else if(tab==='users'){const r=await sb.rpc('admin_list_users');chk(r);admUsers=r.data;const m=await sb.rpc('admin_list_mutes');admMutes=m.error?[]:(m.data||[])}
+    else if(tab==='mod'){const r=await sb.rpc('admin_list_rooms');chk(r);admRooms=r.data;const u=await sb.rpc('admin_list_users');chk(u);admUsers=u.data;const m=await sb.rpc('admin_list_mutes');chk(m);admMutes=m.data||[];await fetchMod()}
     else if(tab==='rooms'||tab==='cast'){const r=await sb.rpc('admin_list_rooms');chk(r);admRooms=r.data}
     else if(tab==='msgs'){const r=await sb.rpc('admin_search_messages',{p_q:admMF.q||null,p_room:admMF.room||null,p_uid:admMF.uid||null,p_limit:100});chk(r);admMsgs=r.data}
     else if(tab==='reports'){const r=await sb.from('reports').select('*').order('created_at',{ascending:false}).limit(200);chk(r);admReports=r.data}
     else if(tab==='log'){const r=await sb.rpc('admin_get_log',{p_limit:200});chk(r);admLog=r.data}
-  }catch(e){al.textContent='Erreur : '+e.message+' (avez-vous exécuté admin2.sql dans Supabase ?)';return}
+  }catch(e){al.textContent='Erreur : '+e.message+' (avez-vous exécuté admin2.sql et moderation.sql dans Supabase ?)';return}
   admRender();admBadge();
 }
 function admRender(){
   const al=$('al');al.textContent='';al.style.padding='0';
   ATABS.forEach(([k])=>$('tab-'+k).classList.toggle('on',admTab===k));
   $('asw').classList.toggle('hide',admTab!=='users');
-  ({dash:admDash,users:admUsersView,rooms:admRoomsView,msgs:admMsgsView,reports:admReportsView,ann:admAnn,deco:decoAdmin,log:admLogView,terms:admTermsView,wall:admWallView,cast:admCast})[admTab](al);
+  ({dash:admDash,users:admUsersView,rooms:admRoomsView,msgs:admMsgsView,reports:admReportsView,ann:admAnn,deco:decoAdmin,log:admLogView,terms:admTermsView,wall:admWallView,cast:admCast,mod:admModView})[admTab](al);
 }
 function admDash(al){
   const s=admStats;if(!s){al.append(mk('div','empty','Aucune donnée'));return}
@@ -1573,7 +1611,7 @@ function admUsersView(al){
   if(!rows.length)al.append(mk('div','empty','Aucun utilisateur'));
   for(const x of rows){
     const d=mk('div','ar'),h=mk('b','',x.name);
-    if(x.adm)h.append(mk('span','bdg','Admin'));if(x.blocked)h.append(mk('span','bdg red','Bloqué'));if(onlineSet.has(x.uid))h.append(mk('span','bdg on','En ligne'));
+    if(x.adm)h.append(mk('span','bdg','Admin'));if(x.blocked)h.append(mk('span','bdg red','Bloqué'));const mt=admMutes.find(q=>q.uid===x.uid);if(mt)h.append(mk('span','bdg red','Sourdine → '+fdt(mt.until)));if(onlineSet.has(x.uid))h.append(mk('span','bdg on','En ligne'));
     d.append(h,mk('small','',(x.email||'')+' · '+x.nb+' msg · inscrit le '+new Date(x.created_at).toLocaleDateString('fr-FR')+' · dernier message : '+(x.last_msg?fdt(x.last_msg):'jamais')));
     const b=mk('div','b');b.append(btn('Modifier',()=>openUM(x)));b.append(btn('Copier l’e-mail',()=>navigator.clipboard&&navigator.clipboard.writeText(x.email||'')));
     b.append(btn('Messages',()=>{admMF={q:'',room:'',uid:x.uid,uname:x.name};admTab='msgs';admLoad('msgs')}));
@@ -1581,6 +1619,7 @@ function admUsersView(al){
     if(full)b.append(btn('Effacer ses messages',async()=>{
       if(!confirm('Effacer tous les messages publics de '+x.name+' ? Ses messages privés ne sont pas concernés.'))return;
       const r=await sb.rpc('admin_purge_user_messages',{p_target:x.uid});if(r.error){alert(r.error.message);return}rmFiles(r.data);admLoad()},true));
+    if(full)b.append(btn(mt?'Lever la sourdine':'Sourdine',()=>muteUser(x,!!mt)));
     if(full)b.append(btn(x.blocked?'Débloquer':'Bloquer',async()=>{
       if(!x.blocked&&!confirm('Bloquer '+x.name+' ? Il ne pourra plus lire ni écrire.'))return;
       const r=await sb.rpc('admin_set_blocked',{p_target:x.uid,p_block:!x.blocked});if(r.error)alert(r.error.message);else admLoad()}));
@@ -1658,6 +1697,64 @@ function admReportsView(al){
     if(x.about)b.append(btn('Voir l’utilisateur',()=>{admTab='users';$('as').value=x.about;admLoad('users')}));
     b.append(btn(x.resolved?'Rouvrir':'Marquer résolu',async()=>{const r=await sb.from('reports').update({resolved:!x.resolved}).eq('id',x.id);if(r.error)alert(r.error.message);else admLoad()}));
     b.append(btn('Supprimer',async()=>{if(!confirm('Supprimer ce signalement ?'))return;const r=await sb.from('reports').delete().eq('id',x.id);if(r.error)alert(r.error.message);else admLoad()},true));
+    d.append(b);al.append(d);
+  }
+}
+
+async function muteUser(x,active){
+  if(active){const r=await sb.rpc('admin_mute_user',{p_target:x.uid,p_minutes:0,p_reason:null});if(r.error)alert(r.error.message);else admLoad();return}
+  const v=prompt('Durée de la sourdine de '+x.name+' en minutes\n(10 = 10 min, 60 = 1 h, 1440 = 24 h, 10080 = 7 jours) :','60');
+  if(v===null)return;const mn=parseInt(v,10);
+  if(!mn||mn<1||mn>525600){alert('Durée invalide (1 à 525600 minutes).');return}
+  const why=prompt('Raison (facultative, visible par l’utilisateur) :','')||'';
+  const r=await sb.rpc('admin_mute_user',{p_target:x.uid,p_minutes:mn,p_reason:why.slice(0,80)});
+  if(r.error)alert('Impossible : '+r.error.message+'\n(Avez-vous exécuté moderation.sql dans Supabase ?)');else admLoad();
+}
+function admModView(al){
+  // 1. Mode maintenance
+  const mf=mk('div','af col'),ta=document.createElement('textarea');
+  ta.rows=2;ta.maxLength=300;ta.placeholder='Message de maintenance (facultatif)';ta.value=mod.text||'';
+  const mr=mk('div','b'),setM=async on=>{
+    if(on&&!confirm('Activer la maintenance ? Plus personne (sauf les administrateurs) ne pourra envoyer de message.'))return;
+    const r=await sb.rpc('admin_set_maintenance',{p_on:on,p_text:ta.value.trim()});
+    if(r.error){alert('Impossible : '+r.error.message+'\n(Avez-vous exécuté moderation.sql dans Supabase ?)');return}
+    await fetchMod();admRender();
+  };
+  mr.append(mod.maint?btn('Désactiver la maintenance',()=>setM(false)):btn('Activer la maintenance',()=>setM(true),true));
+  if(mod.maint)mr.append(btn('Mettre à jour le message',()=>setM(true)));
+  mf.append(mk('b','','🔧 Mode maintenance'),mk('small','','Bloque l’envoi de messages pour tous les non-administrateurs, salons et messages privés compris. La lecture reste possible.'),ta,mk('small','',mod.maint?'🟠 Maintenance actuellement ACTIVE.':'Maintenance désactivée.'),mr);
+  al.append(mf);
+  // 2. Salons en lecture seule
+  const rh=mk('div','ar');rh.append(mk('b','','🔒 Salons en lecture seule'),mk('small','','Seuls les administrateurs peuvent écrire dans un salon verrouillé.'));
+  const rf=mk('div','af'),ri=document.createElement('input');ri.placeholder='Verrouiller un salon par son nom…';
+  const rb=btn('Verrouiller',async()=>{const n=slug(ri.value||'');if(!n)return;
+    const r=await sb.rpc('admin_set_room_lock',{p_room:n,p_locked:true});if(r.error){alert(r.error.message);return}ri.value='';await fetchMod();admRender()});rb.className='pill';
+  rf.append(ri,rb);rh.append(rf);al.append(rh);
+  const names=[...new Set([...mod.locked,...admRooms.filter(x=>x.rname[0]!=='_'||mod.locked.includes(x.rname)).map(x=>x.rname)])].sort();
+  const box=mk('div');al.append(box);
+  const roomsFilter=ri.value;
+  function draw(){
+    box.textContent='';const q=ri.value.trim().toLowerCase();
+    const rows=names.filter(n=>!q||n.includes(q));
+    if(!rows.length){box.append(mk('div','empty','Aucun salon'));return}
+    for(const n of rows){
+      const lk=mod.locked.includes(n),d=mk('div','ar'),h=mk('b','','# '+n);if(lk)h.append(mk('span','bdg red','Lecture seule'));
+      const b=mk('div','b');
+      b.append(btn(lk?'Déverrouiller':'Passer en lecture seule',async()=>{
+        const r=await sb.rpc('admin_set_room_lock',{p_room:n,p_locked:!lk});
+        if(r.error){alert('Impossible : '+r.error.message+'\n(Avez-vous exécuté moderation.sql dans Supabase ?)');return}
+        await fetchMod();admRender()},!lk));
+      d.append(h,b);box.append(d);
+    }
+  }
+  ri.oninput=draw;draw();
+  // 3. Sourdines en cours
+  const sh=mk('div','ar');sh.append(mk('b','','🔇 Sourdines en cours'),mk('small','','Pour en ajouter une : onglet Utilisateurs > Sourdine. Elles se lèvent toutes seules à l’heure indiquée.'));al.append(sh);
+  if(!admMutes.length)al.append(mk('div','empty','Aucun utilisateur en sourdine'));
+  for(const m of admMutes){
+    const u=admUsers.find(x=>x.uid===m.uid),d=mk('div','ar');
+    d.append(mk('b','',u?u.name:m.uid),mk('small','','jusqu’au '+fdt(m.until)+(m.reason?' · '+m.reason:'')));
+    const b=mk('div','b');b.append(btn('Lever la sourdine',async()=>{const r=await sb.rpc('admin_mute_user',{p_target:m.uid,p_minutes:0,p_reason:null});if(r.error)alert(r.error.message);else admLoad('mod')}));
     d.append(b);al.append(d);
   }
 }
