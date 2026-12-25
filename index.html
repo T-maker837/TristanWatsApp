@@ -225,6 +225,7 @@ html[data-wp=grad] #list,html[data-wp=grad] #prev{background-image:linear-gradie
 .af input,.af select,.af textarea{flex:1;min-width:120px;background:var(--bar);border:0;border-radius:12px;padding:10px 12px;color:var(--text);font:inherit}
 .af.col{flex-direction:column}.af .pill{flex:none;padding:10px 16px}
 #title .flame,.item .flame{margin-left:6px;font-size:.85em;font-weight:700;white-space:nowrap}.flame.risk{opacity:.65}
+.m3dw{max-width:100%}.m3d{position:relative;width:min(300px,72vw);height:250px;border-radius:12px;overflow:hidden;background:rgba(127,127,127,.14)}.m3d.big{width:min(92vw,960px);height:78vh;background:rgba(127,127,127,.2)}.m3d model-viewer{width:100%;height:100%;--poster-color:transparent}.m3d .m3dx{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:16px;cursor:pointer}.m3dn{display:block;margin-top:4px;opacity:.75}
 #modnote{padding:9px 14px;text-align:center;font-size:14px;font-weight:600;color:#fff;background:#6b7280}#modnote[data-k=maint]{background:#f57c00}#modnote[data-k=mute]{background:#d33}
 #annbar{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;color:#fff;font-size:14px;font-weight:600;background:#1e88e5;position:relative;z-index:7}
 #annbar[data-lv=warn]{background:#f57c00}#annbar[data-lv=alert]{background:#d33}
@@ -1012,6 +1013,8 @@ async function view(f){
       lbBlob=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
       const i=document.createElement('iframe');i.src=lbBlob;b.textContent='';b.append(i);
       $('lbo').onclick=()=>window.open(lbBlob,'_blank');
+    }else if(is3d(f.name)){
+      b.textContent='';b.append(model3d(f,true));$('lbo').onclick=()=>dl(f);
     }else{
       const u=await signed(f.path).p;const i=document.createElement('img');i.src=u;b.textContent='';b.append(i);
       $('lbo').onclick=()=>window.open(u,'_blank');
@@ -1134,6 +1137,7 @@ function render(){
       else if(/^(video\/(mp4|webm|ogg|quicktime)|audio\/(mpeg|ogg|wav|webm|mp4))$/.test(ty)){
         const v=document.createElement(ty.startsWith('video')?'video':'audio');v.controls=true;v.preload='metadata';v.playsInline=true;
         v.onloadedmetadata=()=>{if(stick)l.scrollTop=l.scrollHeight};ok(signed(f.path),0,u=>v.src=u);el.append(v)}
+      else if(is3d(f.name)){el.append(model3d(f,false))}
       else{const a=document.createElement('a');a.className='file';a.textContent=(pdf?'📕 ':'📄 ')+f.name+' ';
         const s=document.createElement('small');s.textContent=Math.max(1,Math.round(f.size/1024))+' Ko'+(pdf?' · Aperçu':'');a.append(s);
         a.onclick=()=>pdf?view(f):dl(f);el.append(a)}}
@@ -1288,14 +1292,44 @@ $('in').addEventListener('input',e=>{e.target.style.height='auto';e.target.style
 
 /* ---------- Fichiers ---------- */
 $('clip').onclick=()=>$('file').click();
+/* ---------- Formats spéciaux : HEIC (converti en JPEG) et modèles 3D .glb / .gltf ---------- */
+const isHeic=f=>/\.(heic|heif)$/i.test(f.name||'')||/^image\/hei[cf]/i.test(f.type||'');
+const is3d=n=>/\.(glb|gltf)$/i.test(n||'');
+const libs={};
+function loadScript(src,mod){
+  if(libs[src])return libs[src];
+  return libs[src]=new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;if(mod)e.type='module';e.onload=ok;e.onerror=()=>{delete libs[src];ko(new Error('chargement impossible'))};document.head.append(e)});
+}
+async function heicToJpeg(f){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');
+  let out=await window.heic2any({blob:f,toType:'image/jpeg',quality:.85});if(Array.isArray(out))out=out[0];
+  return new File([out],(f.name||'photo').replace(/\.(heic|heif)$/i,'')+'.jpg',{type:'image/jpeg'});
+}
+const loadMV=()=>loadScript('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js',true).then(()=>customElements.whenDefined('model-viewer'));
+function model3d(f,big){
+  const wrap=mk('div','m3dw'),w=mk('div','m3d'+(big?' big':''));wrap.append(w);
+  if(!big)wrap.append(mk('small','m3dn','🧊 '+f.name));
+  const fail=()=>{wrap.textContent='';const a=mk('a','file','🧊 '+f.name+' ');a.onclick=()=>dl(f);wrap.append(a)};
+  const sg=signed(f.path),u=sg.url?Promise.resolve(sg.url):sg.p;
+  Promise.all([loadMV(),u]).then(([,url])=>{
+    const mv=document.createElement('model-viewer');
+    mv.setAttribute('camera-controls','');mv.setAttribute('touch-action','pan-y');mv.setAttribute('shadow-intensity','1');
+    if(!big)mv.setAttribute('auto-rotate','');mv.setAttribute('alt',f.name);
+    mv.addEventListener('error',fail);mv.src=url;w.prepend(mv);
+    if(!big){const x=mk('button','m3dx','⤢');x.title='Agrandir';x.setAttribute('aria-label','Agrandir');x.onclick=e=>{e.stopPropagation();view(f)};w.append(x)}
+  }).catch(fail);
+  return wrap;
+}
 async function sendFile(f,cap,clearInput){
   if(writeBlock()){applyMod();return}
   if(f.size>50*1024*1024){alert('Fichier trop volumineux (50 Mo maximum).');return}
   $('st').textContent='Envoi…';
   try{
+    if(isHeic(f)){$('st').textContent='Conversion de la photo HEIC…';try{f=await heicToJpeg(f)}catch(_){$('st').textContent='';alert('Impossible de convertir cette photo HEIC. Essayez de l’exporter en JPEG.');return}$('st').textContent='Envoi…'}
+    const m3=is3d(f.name),mtype=m3?(/\.glb$/i.test(f.name)?'model/gltf-binary':'model/gltf+json'):f.type;
     const path=me+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]+/g,'_').slice(-80);
-    let r=await sb.storage.from('files').upload(path,f,{contentType:f.type||'application/octet-stream'});if(r.error)throw r.error;
-    r=await sb.from('messages').insert({room:rm,text:cap,file:{path,name:f.name,size:f.size,type:f.type}});if(r.error)throw r.error;
+    let r=await sb.storage.from('files').upload(path,f,{contentType:m3?'application/octet-stream':(f.type||'application/octet-stream')});if(r.error)throw r.error;
+    r=await sb.from('messages').insert({room:rm,text:cap,file:{path,name:f.name,size:f.size,type:mtype}});if(r.error)throw r.error;
     if(clearInput){$('in').value='';$('in').style.height='auto'}idle();poll();
   }catch(err){$('st').textContent=/sourdine|lecture seule|maintenance/i.test(err.message||'')?sendErr(err):'Échec : '+(err.message||'envoi')}
 }
